@@ -6,6 +6,20 @@ health measurements, explains each estimate, and shows how reliable the models a
 > **Educational demonstration only.** This is not a medical diagnosis and must not be
 > used to make health decisions. Consult a qualified medical professional.
 
+## Screenshots
+
+**Prediction with risk gauge and explanation** (example values)
+
+![Diabetes prediction page showing an 81% estimate on a risk gauge, with a chart of the inputs that raised or lowered it](docs/images/prediction.png)
+
+**Home**
+
+![Home page with a card for each disease showing test scores and data source](docs/images/home.png)
+
+**Model performance**
+
+![Model performance page with test metrics and a comparison of five algorithms](docs/images/performance.png)
+
 ## Features
 
 - Risk estimates for diabetes and heart disease, with input validation
