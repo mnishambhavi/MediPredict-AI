@@ -1,0 +1,11 @@
+model,stage,accuracy,precision,recall,f1,roc_auc,roc_auc_std
+Logistic Regression,baseline,0.7882,0.7638,0.5748,0.6545,0.8434,0.0185
+Logistic Regression,tuned,0.7801,0.7522,0.5608,0.6404,0.8444,0.016
+Decision Tree,baseline,0.6726,0.5307,0.5795,0.5518,0.651,0.0148
+Decision Tree,tuned,0.7492,0.6733,0.5519,0.6025,0.7907,0.0347
+Random Forest,baseline,0.7736,0.71,0.6075,0.6528,0.8195,0.022
+Random Forest,tuned,0.7704,0.7468,0.5237,0.6129,0.8405,0.0178
+Support Vector Machine,baseline,0.772,0.7278,0.575,0.6369,0.8333,0.0228
+Support Vector Machine,tuned,0.7882,0.7522,0.5935,0.6616,0.8463,0.0106
+K-Nearest Neighbors,baseline,0.7296,0.6367,0.5654,0.5939,0.7843,0.0373
+K-Nearest Neighbors,tuned,0.7573,0.7195,0.533,0.6047,0.8332,0.0326

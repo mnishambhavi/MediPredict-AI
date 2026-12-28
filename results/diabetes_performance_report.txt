@@ -1,0 +1,36 @@
+MediPredict AI - Diabetes model report
+============================================================
+Dataset:          Pima Indians Diabetes Database (OpenML dataset 37, version 1)
+Licence:          Listed as 'Public' on OpenML
+Population:       768 women aged 21 or older of Pima Indian heritage, living near Phoenix, Arizona, USA. Results may not apply to men or to other populations.
+Rows:             614 training, 154 test
+Random seed:      42
+Trained with:     scikit-learn 1.9.1
+
+Selected model:   Support Vector Machine
+Parameters:       {'C': 1, 'gamma': 0.01, 'kernel': 'rbf'}
+Selected by:      highest mean cross-validated ROC-AUC on training data
+Threshold:        0.261 (highest reaching 80% recall on out-of-fold training data)
+
+Cross-validation on training data (tuned models)
+Model                     ROC-AUC     +/-   Recall  Precision     F1
+Logistic Regression         0.844   0.016    0.561      0.752  0.640
+Decision Tree               0.791   0.035    0.552      0.673  0.603
+Random Forest               0.841   0.018    0.524      0.747  0.613
+Support Vector Machine      0.846   0.011    0.593      0.752  0.662
+K-Nearest Neighbors         0.833   0.033    0.533      0.720  0.605
+
+Held-out test set (selected model only, used once)
+Metric          Chosen threshold   Threshold 0.5
+accuracy                   0.708           0.708
+precision                  0.557           0.600
+recall                     0.815           0.500
+f1                         0.662           0.545
+roc_auc                    0.805           0.805
+brier                      0.176           0.176
+ROC-AUC 95% interval: 0.732 to 0.868
+Confusion matrix: 44 true positives, 65 true negatives, 35 false positives, 10 false negatives
+
+Brier score measures probability quality; lower is better.
+
+Educational demonstration only. This is a statistical estimate from a small public dataset, not a medical diagnosis. Do not use it to make health decisions. For any health concern, consult a qualified medical professional.

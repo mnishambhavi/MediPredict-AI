@@ -1,0 +1,36 @@
+MediPredict AI - Heart disease model report
+============================================================
+Dataset:          UCI Heart Disease dataset, processed Cleveland file (UCI dataset 45)
+Licence:          CC BY 4.0 (Janosi, Steinbrunn, Pfisterer, Detrano, 1988)
+Population:       303 patients referred for coronary angiography at the Cleveland Clinic, USA. They were already suspected of having heart disease, so results do not represent the general public.
+Rows:             242 training, 61 test
+Random seed:      42
+Trained with:     scikit-learn 1.9.1
+
+Selected model:   Logistic Regression
+Parameters:       {'C': 0.1}
+Selected by:      highest mean cross-validated ROC-AUC on training data
+Threshold:        0.467 (highest reaching 80% recall on out-of-fold training data)
+
+Cross-validation on training data (tuned models)
+Model                     ROC-AUC     +/-   Recall  Precision     F1
+Logistic Regression         0.911   0.018    0.792      0.878  0.830
+Decision Tree               0.855   0.011    0.655      0.780  0.694
+Random Forest               0.900   0.032    0.764      0.814  0.784
+Support Vector Machine      0.905   0.020    0.774      0.856  0.810
+K-Nearest Neighbors         0.892   0.020    0.694      0.868  0.770
+
+Held-out test set (selected model only, used once)
+Metric          Chosen threshold   Threshold 0.5
+accuracy                   0.885           0.885
+precision                  0.839           0.839
+recall                     0.929           0.929
+f1                         0.881           0.881
+roc_auc                    0.961           0.961
+brier                      0.087           0.087
+ROC-AUC 95% interval: 0.902 to 0.999
+Confusion matrix: 26 true positives, 28 true negatives, 5 false positives, 2 false negatives
+
+Brier score measures probability quality; lower is better.
+
+Educational demonstration only. This is a statistical estimate from a small public dataset, not a medical diagnosis. Do not use it to make health decisions. For any health concern, consult a qualified medical professional.
