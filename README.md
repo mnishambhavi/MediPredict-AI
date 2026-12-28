@@ -3,6 +3,8 @@
 A machine-learning web app that estimates diabetes and heart disease risk from
 health measurements, explains each estimate, and shows how reliable the models are.
 
+**[Open the live app](https://medipredict-ai-glnba8pfd74rvehrwfe8nj.streamlit.app/)** (it may take a moment to wake up)
+
 > **Educational demonstration only.** This is not a medical diagnosis and must not be
 > used to make health decisions. Consult a qualified medical professional.
 
@@ -88,7 +90,8 @@ tests/            model and app tests
 ## Privacy
 
 Inputs are processed by the machine running the app. The app does not save them to
-disk or send them to other services.
+disk or send them to other services. The live app runs on Streamlit Community Cloud, so
+values entered there are sent to that server. Use example values, not real health data.
 
 ## Troubleshooting
 
