@@ -1,0 +1,4 @@
+# Keep original datasets byte-for-byte so checksums still match
+data/raw/* -text
+*.joblib binary
+*.png binary
