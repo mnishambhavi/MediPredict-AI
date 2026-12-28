@@ -23,6 +23,21 @@ def submit(at: AppTest) -> AppTest:
     return next(b for b in at.button if b.label == "Estimate risk").click().run()
 
 
+def gauges(at: AppTest) -> int:
+    """Number of risk results shown on the page."""
+    return sum('class="gauge"' in block.proto.body for block in at.get("html"))
+
+
+@ALL
+def test_home_button_opens_prediction_form_with_every_field(key):
+    at = AppTest.from_file(APP, default_timeout=60).run()
+    at = at.button(key=f"try_{key}").click().run()
+    assert not at.exception
+    assert DISEASES[key].name in at.title[0].value
+    fields = {w.key for w in [*at.number_input, *at.selectbox]}
+    assert {f"{key}_{name}" for name in DISEASES[key].feature_names} <= fields
+
+
 @ALL
 @pytest.mark.parametrize("page", PAGES)
 def test_every_page_loads(page, key):
@@ -37,7 +52,7 @@ def test_valid_input_gives_prediction_and_history(key):
     """TC-02 and TC-07"""
     at = submit(open_page("Disease prediction", key))
     assert not at.exception
-    assert at.metric[0].label == "Model estimate" and at.metric[0].value.endswith("%")
+    assert gauges(at) == 1
     at = at.sidebar.radio(key="page").set_value("Reports").run()
     assert not at.exception
     assert len(at.dataframe[0].value) == 1
@@ -51,7 +66,7 @@ def test_invalid_input_shows_message(key, value, message):
     at = open_page("Disease prediction", key)
     at.number_input(key=f"{key}_age").set_value(value)
     at = submit(at)
-    assert not at.exception and not at.metric
+    assert not at.exception and gauges(at) == 0
     assert "Age" in at.error[0].value and message in at.error[0].value
 
 

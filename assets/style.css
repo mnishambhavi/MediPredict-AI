@@ -1,0 +1,37 @@
+/* Only what the Streamlit theme in .streamlit/config.toml cannot express. */
+::selection { background: #b9e0dc; color: #0f2a33; }
+
+.stMainBlockContainer { max-width: 1120px; padding-top: 3rem; padding-bottom: 4rem; }
+.stMain p, .stMain li { max-width: 72ch; text-wrap: pretty; }
+.stMain [data-testid="stAlert"] p { max-width: none; }
+
+/* Small print carries the limitations, so it must be easy to read. */
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p {
+  color: #48616a; opacity: 1;
+}
+[data-testid="stCaptionContainer"] a { color: #0b6b75; }
+
+[data-testid="stMetricValue"] { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+/* Home header */
+.st-key-hero { background: #115e59; border-radius: 12px; padding: 2rem 2.25rem 2.1rem; }
+.st-key-hero h1, .st-key-hero p { color: #ffffff; }
+.st-key-hero p { font-size: 1.1rem; line-height: 1.55; max-width: 60ch; }
+
+/* Risk gauge */
+.gauge { padding-top: .25rem; }
+.gauge-value { font-size: 3rem; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
+.gauge-label { margin-top: .5rem; font-size: 1.05rem; font-weight: 600; }
+.gauge-track { position: relative; height: 14px; margin-top: 1.5rem; display: flex; gap: 2px; }
+.gauge-low { background: #b7d3f6; border-radius: 7px 0 0 7px; }
+.gauge-high { background: #f6bcbb; border-radius: 0 7px 7px 0; flex: 1; }
+.gauge-marker { position: absolute; top: -5px; width: 6px; height: 24px; margin-left: -3px;
+  border-radius: 3px; background: #0f2a33; outline: 2px solid #ffffff; }
+.gauge-scale { position: relative; height: 1.4rem; margin-top: .5rem; font-size: .875rem; color: #48616a; }
+.gauge-scale span { position: absolute; white-space: nowrap; }
+.gauge-scale .cutoff { transform: translateX(-50%); font-weight: 600; color: #0f2a33; }
+
+@media (max-width: 640px) {
+  .st-key-hero { padding: 1.5rem 1.25rem; }
+  .stMainBlockContainer { padding-top: 3.5rem; }
+}

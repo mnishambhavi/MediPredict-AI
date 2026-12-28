@@ -52,6 +52,7 @@ python notebooks/build_notebook.py             # rebuild the analysis notebook
 
 ```text
 app.py            Streamlit app
+assets/           stylesheet (theme colours are in .streamlit/config.toml)
 src/              config, preprocessing, training, tuning, evaluation, prediction
 data/raw/         original datasets
 data/processed/   cleaned datasets
